@@ -10,13 +10,7 @@ public class Container implements Drawable {
     public Container() {
         children = new ArrayList<>();
     }
-    @Override
-    public void draw() {
-        for(var child: children) {
-            child.draw();
-        }
-    }
-    
+   
     // delegate method for adding a child
 
     public void add(Drawable child) {
@@ -29,4 +23,5 @@ public class Container implements Drawable {
             child.draw(r);
         }
     }
+
 }

@@ -6,8 +6,4 @@ public interface Drawable {
      */
     void draw(Renderer r); 
 
-    /**
-     * Maintained for backwards compatibility. Technical debt!
-     */
-    void draw();
 }

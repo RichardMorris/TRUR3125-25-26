@@ -42,3 +42,4 @@ appliedprog/.classpath
 hs_err_pid*
 replay_pid*
 inputFiles.lst
+/bin/

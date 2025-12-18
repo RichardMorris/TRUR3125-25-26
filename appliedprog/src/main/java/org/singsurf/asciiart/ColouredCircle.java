@@ -51,5 +51,15 @@ public class ColouredCircle implements Drawable {
 		}
 	}
 
+	@Override
+	public String toString() {
+		return "{\"ColouredCircle\": {"
+				+ "\"x\": " + x + ","
+				+ " \"y\": " + y + ","
+				+ " \"size\": " + size + ","
+				+ " \"char\": \"" + pix.getCharacter() + "\","
+				+ " \"colour\": \"" + pix.getColourName() + "\"}}";
+	}
+
 	
 }

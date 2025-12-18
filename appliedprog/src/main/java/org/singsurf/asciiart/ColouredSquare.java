@@ -27,5 +27,14 @@ public class ColouredSquare extends PositionedSquare {
         }
 	}
 
-	
+	@Override
+	public String toString() {
+		return "{\"ColouredSquare\": {"
+				+ "\"x\": " + x + ","
+				+ " \"y\": " + y + ","
+				+ " \"size\": " + size + ","
+				+ " \"char\": \"" + pix.getCharacter() + "\","
+				+ " \"colour\": \"" + pix.getColourName() + "\"}}";
+	}
+
 }

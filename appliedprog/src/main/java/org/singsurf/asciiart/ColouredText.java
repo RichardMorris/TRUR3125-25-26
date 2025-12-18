@@ -27,5 +27,19 @@ public class ColouredText implements Drawable {
 			r.plot(pos++, y, g);
 		}
 	}
+	
+	@Override
+	public String toString() {
+		String s = glyphs.length > 1 
+				? glyphs[0].getColourName() 
+				: (new ColouredGlyph('Q', color)).getColourName();
+		return "{\"ColouredText\": {"
+				+ "\"x\": " + x + ","
+				+ " \"y\": " + y + ","
+				+ " \"text\": \"" + text + "\","
+				+ " \"colour\": \"" + 
+				s + "\"}}";
+	}
+
 
 }

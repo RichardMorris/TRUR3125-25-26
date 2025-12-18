@@ -61,5 +61,16 @@ public class ColouredTriangle implements Drawable {
 		}
 	}
 
+	@Override
+	public String toString() {
+		return "{\"ColouredTriangle\": {"
+				+ "\"x\": " + x + ","
+				+ " \"y\": " + y + ","
+				+ " \"size\": " + size + ","
+				+ " \"char\": \"" + pix.getCharacter() + "\","
+				+ " \"colour\": \"" + pix.getColourName() + "\","
+				+ " \"dir\": \"" + orient.name() + "\"}}";
+	}
+
 	
 }

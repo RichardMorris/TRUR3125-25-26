@@ -47,7 +47,7 @@ public class XMLVisitor implements ShapeVisitor<org.singsurf.asciiart.visitors.X
 		context.sb.append(shape.getType());
 		doProps(shape.getProperties(), context.sb);
 		context.sb.append(">\n");
-		for(Drawable d : shape) {			
+		for(Drawable d : shape.children()) {			
 			Visitable v = (Visitable) d;
 			v.accept(this, new Context(context.indent + 1, context.sb));
 		}

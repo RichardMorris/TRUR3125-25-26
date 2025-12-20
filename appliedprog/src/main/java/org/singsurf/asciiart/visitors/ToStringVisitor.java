@@ -27,7 +27,7 @@ public class ToStringVisitor implements ShapeVisitor<Integer,String> {
 		StringBuilder sb = new StringBuilder();
 		sb.append(" ".repeat(depth));
 		sb.append(compoundShape).append("\n");
-		for(Drawable d : compoundShape) {			
+		for(Drawable d : compoundShape.children()) {			
 			Visitable v = (Visitable) d;
 			sb.append(v.accept(this, depth+1));
 		}

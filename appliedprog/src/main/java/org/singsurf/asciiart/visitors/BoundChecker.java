@@ -37,7 +37,7 @@ public class BoundChecker implements ShapeVisitor<org.singsurf.asciiart.visitors
 
 	@Override
 	public Boolean visit(CompoundShape compoundShape, Box box) {
-		for(Drawable d : compoundShape) {			
+		for(Drawable d : compoundShape.children()) {			
 			Visitable v = (Visitable) d;
 			Boolean result = v.accept(this, box);
 			if(!result) {

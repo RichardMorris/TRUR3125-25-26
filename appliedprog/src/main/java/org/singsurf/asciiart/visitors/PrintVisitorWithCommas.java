@@ -41,7 +41,7 @@ public class PrintVisitorWithCommas implements ShapeVisitor<org.singsurf.asciiar
 		int count = 0;
 		int size = compoundShape.size();
 
-		for(Drawable d : compoundShape) {			
+		for(Drawable d : compoundShape.children()) {			
 			Visitable v = (Visitable) d;
 			v.accept(this,new Context(cont.depth+1,count == size - 1));
 			count++;

@@ -8,7 +8,7 @@ import org.singsurf.asciiart.CompoundShape;
 import org.singsurf.asciiart.Drawable;
 import org.singsurf.asciiart.Renderer;
 
-public class Container implements CompoundShape, Iterable<Drawable> {
+public class Container implements CompoundShape {
 
 	private final class RecursiveIterator implements Iterator<Drawable> {
 		Iterator<Drawable> it = children.iterator();
@@ -80,7 +80,7 @@ public class Container implements CompoundShape, Iterable<Drawable> {
 				if(cur.hasNext()) {
 					var d = cur.next();
 					if(d instanceof Container c) {
-						itts.add(c.iterator());
+						itts.add(c.children().iterator());
 					}
 					return d;
 				} else {
@@ -111,31 +111,14 @@ public class Container implements CompoundShape, Iterable<Drawable> {
         }
     }
 
-    /**
-	 * Returns an iterator for the children of this container.
-	 * Does not recurse into child containers or include this container.
-	 * It would be simpler just to return {@code children.iterator()}) here.
-	 */
-	@Override
-	public Iterator<Drawable> iterator() {
-		return new Iterator<Drawable>() {
-			int pos=0;
-			/**
-			 * Returns true if there are more children.
-			 */
-			@Override
-			public boolean hasNext() {
-				return pos < children.size();
+    @Override
+	public Iterable<Drawable> children() {
+    	return new Iterable<Drawable>() {
+    		@Override
+    		public Iterator<Drawable> iterator() {
+				return children.iterator();
 			}
-			/**
-			 * Returns the next child.
-			 * Should only be called if {@code hasNext()} returns true.
-			 */
-			@Override
-			public Drawable next() {
-				return children.get(pos++);
-			}
-		};	
+    	};
 	}
 	/**
 	 * Returns a recursive iterator for this container and its children.

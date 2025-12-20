@@ -135,7 +135,7 @@ public class ToStringTests {
 				""";
 		String part[] = expected.split("\n");
 
-		Iterator<Drawable> it = ((Container) container).iterator();
+		Iterator<Drawable> it = ((CompoundShape) container).children().iterator();
 		int i = 0;
 		while(it.hasNext()) {
 			Drawable d = it.next();

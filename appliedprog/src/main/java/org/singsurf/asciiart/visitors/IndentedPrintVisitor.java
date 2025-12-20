@@ -28,7 +28,7 @@ public class IndentedPrintVisitor implements ShapeVisitor<Integer,Object> {
 	public Object visit(CompoundShape compoundShape,Integer depth) {
 		System.out.print(" ".repeat(depth));
 		System.out.println("{"+ compoundShape.getType() + ": [");
-		for(Drawable d : compoundShape) {
+		for(Drawable d : compoundShape.children()) {
 			Visitable v = (Visitable) d;
 			v.accept(this, depth+1);
 		}

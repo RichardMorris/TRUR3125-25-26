@@ -28,7 +28,7 @@ public class SimplePrintVisitor implements ShapeVisitor<Object,Object> {
 	@Override
 	public Object visit(CompoundShape compoundShape,Object data) {
 		System.out.println(compoundShape);
-		for(Drawable d : compoundShape) {			
+		for(Drawable d : compoundShape.children()) {			
 			Visitable v = (Visitable) d;
 			v.accept(this, data);
 		}

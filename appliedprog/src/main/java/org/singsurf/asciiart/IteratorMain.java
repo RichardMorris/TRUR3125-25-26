@@ -47,7 +47,7 @@ public class IteratorMain {
 	 * then repeatedly calls {@code hasNext()} and {@code next()}.
      */
     public void printScene() {
-    	for(var d: (Container) scene) {
+    	for(var d: ((CompoundShape) scene).children()) {
  			System.out.println(d);
 		}
 	}

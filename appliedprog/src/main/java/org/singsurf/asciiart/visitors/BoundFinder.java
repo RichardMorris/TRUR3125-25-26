@@ -34,7 +34,7 @@ public class BoundFinder implements ShapeVisitor<Object,org.singsurf.asciiart.vi
 		int shapeMinY = Integer.MAX_VALUE;
 		int shapeMaxX = Integer.MIN_VALUE;
 		int shapeMaxY = Integer.MIN_VALUE;
-		for(Drawable d : compoundShape) {			
+		for(Drawable d : compoundShape.children()) {			
 			Visitable v = (Visitable) d;
 			Box result = v.accept(this, data);
 			if(result.minX < shapeMinX) shapeMinX = result.minX;

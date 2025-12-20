@@ -3,7 +3,7 @@ package org.singsurf.asciiart;
 import java.util.Collections;
 import java.util.Map;
 
-public non-sealed interface CompoundShape extends Visitable, Iterable<Drawable> {
+public non-sealed interface CompoundShape extends Visitable {
 
 	/**
 	 * Get the type of the shape, e.g. "Container"
@@ -25,4 +25,6 @@ public non-sealed interface CompoundShape extends Visitable, Iterable<Drawable> 
 	public default Map<String, String> getProperties() {
 		return Collections.emptyMap();
 	}
+
+	Iterable<Drawable> children();
 }

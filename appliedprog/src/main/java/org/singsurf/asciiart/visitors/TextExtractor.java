@@ -38,7 +38,7 @@ public class TextExtractor implements ShapeVisitor<List<String>, List<String>> {
 	@Override
 	public List<String> visit(CompoundShape compoundShape, List<String> list) {
 		StringBuilder sb = new StringBuilder();
-		for(Drawable d : compoundShape) {			
+		for(Drawable d : compoundShape.children()) {			
 			Visitable v = (Visitable) d;
 			var s = v.accept(this, list);
 			sb.append(s);

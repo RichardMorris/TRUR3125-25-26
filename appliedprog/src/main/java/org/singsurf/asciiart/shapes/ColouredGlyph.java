@@ -1,4 +1,4 @@
-package org.singsurf.asciiart;
+package org.singsurf.asciiart.shapes;
 
 import java.awt.Color;
 

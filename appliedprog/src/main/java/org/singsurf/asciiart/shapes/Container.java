@@ -1,10 +1,14 @@
-package org.singsurf.asciiart;
+package org.singsurf.asciiart.shapes;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-public class Container implements Drawable, Iterable<Drawable> {
+import org.singsurf.asciiart.CompoundShape;
+import org.singsurf.asciiart.Drawable;
+import org.singsurf.asciiart.Renderer;
+
+public class Container implements CompoundShape, Iterable<Drawable> {
 
 	private final class RecursiveIterator implements Iterator<Drawable> {
 		Iterator<Drawable> it = children.iterator();
@@ -165,11 +169,11 @@ public class Container implements Drawable, Iterable<Drawable> {
 	 * @return A JSON-like string representation of this container and its children.
 	 */
 	public Object toStringRecursive() {
-		return toStringRecursive(0);
-	}
-	private Object toStringRecursive(int indent) {
-		
 		StringBuilder sb = new StringBuilder();
+		toStringRecursive(0,sb);
+		return sb.toString();
+	}
+	private void toStringRecursive(int indent, StringBuilder sb) {		
 		sb.append(" ".repeat(indent));
 		sb.append("{\"Container\": [");
 		boolean first = true;
@@ -179,7 +183,7 @@ public class Container implements Drawable, Iterable<Drawable> {
 			}
 			sb.append("\n");
 			if(d instanceof Container c) {
-				sb.append(c.toStringRecursive(indent + 1));
+				c.toStringRecursive(indent + 1,sb);
 			} else {
 				sb.append(" ".repeat(indent + 1));
 				sb.append(d.toString());
@@ -189,7 +193,17 @@ public class Container implements Drawable, Iterable<Drawable> {
 		sb.append("\n");
 		sb.append(" ".repeat(indent));
 		sb.append("]}");
-		return sb.toString();
 	}
+
+	@Override
+	public String getType() {
+		return "Container";
+	}
+
+	@Override
+	public int size() {
+		return children.size();
+	}
+	
 	
 }

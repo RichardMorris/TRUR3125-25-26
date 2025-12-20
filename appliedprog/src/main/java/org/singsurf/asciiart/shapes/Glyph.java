@@ -1,4 +1,4 @@
-package org.singsurf.asciiart;
+package org.singsurf.asciiart.shapes;
 
 /** 
  * A pixel with a character representation.

@@ -1,5 +1,7 @@
 package org.singsurf.asciiart;
 
+import org.singsurf.asciiart.shapes.Container;
+
 public class PrettyMain {
     Drawable scene; // An expandable list of objects
     ShapeFactory shapeFac;
@@ -44,7 +46,6 @@ public class PrettyMain {
 
 
     public static void main(String[] args) {
-        System.out.println("Using the ColouredRenderer");
         PrettyMain myapp = new PrettyMain(); // build the app
         myapp.createScene();
         myapp.display(); 

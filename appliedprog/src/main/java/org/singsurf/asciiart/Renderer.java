@@ -1,5 +1,7 @@
 package org.singsurf.asciiart;
 
+import org.singsurf.asciiart.shapes.Glyph;
+
 /**
  * A rendered for ASCII art shapes.
  */

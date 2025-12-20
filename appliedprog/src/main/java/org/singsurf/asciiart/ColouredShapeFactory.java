@@ -2,15 +2,16 @@ package org.singsurf.asciiart;
 
 import java.awt.Color;
 
+import org.singsurf.asciiart.shapes.ColouredCircle;
+import org.singsurf.asciiart.shapes.ColouredSquare;
+import org.singsurf.asciiart.shapes.ColouredText;
+import org.singsurf.asciiart.shapes.ColouredTriangle;
+import org.singsurf.asciiart.shapes.Container;
+
 public class ColouredShapeFactory implements ShapeFactory {
 
 	@Override
-	public Square makeSquare(int size) {
-		return new ColouredSquare(size, 0, 0, '*', java.awt.Color.BLACK);
-	}
-
-	@Override
-	public Square makeSquare(int size, int x, int y) {
+	public Drawable makeSquare(int size, int x, int y) {
 		return new ColouredSquare(size, x, y, '*', java.awt.Color.BLACK);
 	}
 
@@ -24,7 +25,7 @@ public class ColouredShapeFactory implements ShapeFactory {
 	 * @return The created coloured square
 	 */
 	@Override
-	public Square makeSquare(int size, int x, int y, Character ch, Color c) {
+	public Drawable makeSquare(int size, int x, int y, Character ch, Color c) {
 		return new ColouredSquare(size, x, y, ch, c);
 	}
 

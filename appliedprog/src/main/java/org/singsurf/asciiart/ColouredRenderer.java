@@ -4,6 +4,9 @@ import java.awt.Color;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.singsurf.asciiart.shapes.ColouredGlyph;
+import org.singsurf.asciiart.shapes.Glyph;
+
 public class ColouredRenderer extends AbstractRenderer {
 
     final Glyph[][] canvas;

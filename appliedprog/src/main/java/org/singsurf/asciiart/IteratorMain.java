@@ -2,6 +2,8 @@ package org.singsurf.asciiart;
 
 import java.util.Iterator;
 
+import org.singsurf.asciiart.shapes.Container;
+
 public class IteratorMain {
     Drawable scene; // An expandable list of objects
     ShapeFactory shapeFac;

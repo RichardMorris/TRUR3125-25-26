@@ -6,6 +6,8 @@ import java.util.Iterator;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.singsurf.asciiart.shapes.ColouredGlyph;
+import org.singsurf.asciiart.shapes.Container;
 
 public class ToStringTests {
 
@@ -60,6 +62,7 @@ public class ToStringTests {
 				{"ColouredText": {"x": 10, "y": 15, "text": "Hello", "colour": "CYAN"}}""";
 		assertEquals(expected, c.toString());
 	}
+
 
 	@Test
 	public void testContiner() {

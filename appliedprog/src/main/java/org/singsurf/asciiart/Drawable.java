@@ -1,6 +1,6 @@
 package org.singsurf.asciiart;
 
-public interface Drawable {
+public sealed interface Drawable permits Visitable{
     /**
      * Draw the object using the provided renderer.
      */
